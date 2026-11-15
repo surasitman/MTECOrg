@@ -126,6 +126,9 @@ html, body { margin: 0; background: var(--color-bg); color: var(--color-fg); fon
 .su-gcard h4 { margin: 0; font-size: var(--cds-font-size-body); font-weight: var(--cds-font-weight-medium); color: var(--color-fg); display: flex; flex-wrap: wrap; gap: 6px; align-items: baseline; }
 .su-gcard .p { color: var(--color-fg); font-size: var(--cds-font-size-body); }
 .su-gcard b { color: var(--color-fg); font-weight: var(--cds-font-weight-medium); }
+.su-goto { color: var(--color-fg); text-decoration: underline; text-underline-offset: 2px; text-decoration-color: var(--color-fg-muted); white-space: nowrap; font-size: var(--cds-font-size-caption); }
+.su-finder label { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); }
+.su-finder select { font: inherit; font-size: var(--cds-font-size-body); color: var(--color-fg); background: var(--color-panel); border: 1px solid var(--color-border-line); border-radius: 6px; padding: 4px 8px; }
 .su-list { margin: 0; padding-left: 1.2em; display: grid; gap: var(--cds-gap-sm); line-height: 1.55; }
 .su-legend { display: flex; flex-wrap: wrap; gap: var(--cds-gap-xs) var(--cds-gap-md); font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); }
 .su-legend span { display: inline-flex; align-items: center; gap: 6px; }
@@ -168,20 +171,84 @@ html, body { margin: 0; background: var(--color-bg); color: var(--color-fg); fon
   </header>
 
   <nav class="su-tabs" role="tablist" aria-label="หัวข้อ">
-    <button class="su-tab" role="tab" data-tab="overview" aria-selected="true">ภาพรวม</button>
+    <button class="su-tab" role="tab" data-tab="summary" aria-selected="true">สรุปผลการวิเคราะห์</button>
+    <button class="su-tab" role="tab" data-tab="overview" aria-selected="false">ภาพรวม</button>
     <button class="su-tab" role="tab" data-tab="skills" aria-selected="false">ทักษะ</button>
     <button class="su-tab" role="tab" data-tab="ai-roadmap" aria-selected="false">AI Roadmap</button>
+    <button class="su-tab" role="tab" data-tab="ai-skills" aria-selected="false">AI Skill (จาก JA)</button>
     <button class="su-tab" role="tab" data-tab="duplicates" aria-selected="false">งานซ้ำซ้อน</button>
     <button class="su-tab" role="tab" data-tab="structure" aria-selected="false">โครงสร้างองค์กร</button>
     <button class="su-tab" role="tab" data-tab="mobilize" aria-selected="false">Mobilize (โครงสร้างใหม่)</button>
     <button class="su-tab" role="tab" data-tab="mobilize-keep" aria-selected="false">Mobilize (ย้ายงาน · โครงสร้างเดิม)</button>
     <button class="su-tab" role="tab" data-tab="mobilize-people" aria-selected="false">Mobilize (ย้ายคน · โครงสร้างเดิม)</button>
+    <button class="su-tab" role="tab" data-tab="finder" aria-selected="false">เครื่องมือหาคนรับงาน</button>
     <button class="su-tab" role="tab" data-tab="okr" aria-selected="false">OKR 2570</button>
     <button class="su-tab" role="tab" data-tab="people" aria-selected="false">รายบุคคล</button>
     <button class="su-tab" role="tab" data-tab="gaps" aria-selected="false">ข้อมูลที่ขาด</button>
   </nav>
 
-  <section class="su-page" id="overview" data-page role="tabpanel">
+
+  <section class="su-page" id="summary" data-page role="tabpanel">
+    <div class="su-sec">
+      <h2 id="sum-title">สรุปผลการวิเคราะห์ทั้งหมด</h2>
+      <p>วิเคราะห์บุคลากรฝ่ายสนับสนุน <b data-draw="num" data-source="totals" data-field="staff">—</b> คนใน 7 ฝ่าย จาก StaffList, Role Profile, JD, Job Analysis และ OKR 2569 ข้อสรุปใหญ่คือ <b>ปัญหาหลักไม่ใช่จำนวนคน แต่เป็นการกระจายงานและความรู้ที่ไม่สมดุล</b>: บางงานล้นมือ บางงานอยู่กับคนเดียว และงานเดียวกันทำซ้ำหลายฝ่าย จึงควรแก้ด้วยการย้ายงาน ผู้สำรอง และ AI ก่อน แล้วใช้ผลที่ได้ตัดสินเรื่องโครงสร้าง</p>
+    </div>
+    <div class="su-tiles" id="sum-tiles">
+      <div class="su-tile"><div class="su-tile-label">บุคลากรในแผน</div><div class="su-tile-num" data-draw="num" data-source="totals" data-field="staff">—</div><div class="su-tile-note">คน · 7 ฝ่าย</div></div>
+      <div class="su-tile"><div class="su-tile-label">ทักษะที่ต้องเร่งพัฒนา</div><div class="su-tile-num" data-draw="num" data-source="totals" data-field="high_priority">—</div><div class="su-tile-note">รายการ Priority สูง</div></div>
+      <div class="su-tile"><div class="su-tile-label">ภาระงานเกิน</div><div class="su-tile-num" data-draw="num" data-source="totals" data-field="over_2000h">—</div><div class="su-tile-note">คน เกิน 2,000 ชม./ปี</div></div>
+      <div class="su-tile"><div class="su-tile-label">งานอยู่กับคนเดียว</div><div class="su-tile-num" data-draw="num" data-source="totals" data-field="key_person">—</div><div class="su-tile-note">คน ≥ 500 ชม./ปี</div></div>
+      <div class="su-tile"><div class="su-tile-label">กลุ่มงานซ้ำซ้อน</div><div class="su-tile-num" data-draw="num" data-source="org_tot" data-field="clusters">—</div><div class="su-tile-note">กลุ่ม ข้ามหลายฝ่าย</div></div>
+      <div class="su-tile"><div class="su-tile-label">ข้อมูลที่ยังขาด</div><div class="su-tile-num" data-draw="num" data-source="sum_tot" data-field="gaps">—</div><div class="su-tile-note">รายการที่ต้องขอเพิ่ม</div></div>
+    </div>
+    <div class="su-card" id="sum-findings">
+      <h3>ข้อค้นพบหลัก 6 เรื่อง</h3>
+      <ol class="su-list">
+        <li><b>ทักษะ</b> — มีรายการทักษะที่ต้องเร่งพัฒนา <b data-draw="num" data-source="totals" data-field="high_priority">—</b> รายการ โดย <b data-draw="num" data-source="hp_top" data-field="high_priority">—</b> รายการอยู่ที่ <b data-draw="txt" data-source="hp_top" data-field="div">—</b> ซึ่งเป็นทักษะเทคนิคเฉพาะทาง ส่วนทักษะที่ทุกคนต้องมีร่วมกันคือ "<span data-draw="txt" data-source="top_skills" data-field="skill" data-row="0">—</span>" (<b data-draw="num" data-source="top_skills" data-field="people" data-row="0">—</b> คน) · ระดับปัจจุบันยังรอหัวหน้างานประเมินในไฟล์ Skill Matrix <a class="su-goto" href="#skills" data-goto="skills">ดูแท็บทักษะ</a></li>
+        <li><b>ภาระงานไม่สมดุล</b> — <b data-draw="num" data-source="totals" data-field="over_2000h">—</b> คนทำงานเกิน 2,000 ชม./ปี รวมชั่วโมงเกิน <b data-draw="num" data-source="mk_tot" data-field="excess">—</b> ชม. กระจุกที่งานเบิกจ่ายและจัดซื้อ (RPS) ขณะที่บางหน่วยงานยังมีเวลาว่าง <a class="su-goto" href="#overview" data-goto="overview">ดูแท็บภาพรวม</a></li>
+        <li><b>ความรู้อยู่กับคนเดียว</b> — <b data-draw="num" data-source="totals" data-field="key_person">—</b> คนทำงานที่ไม่มีใครทำแทนได้ ≥ 500 ชม./ปี จับคู่ผู้สำรองได้ <b data-draw="num" data-source="mk_tot" data-field="buddies">—</b> คู่ <a class="su-goto" href="#mobilize-keep" data-goto="mobilize-keep">ดูแท็บย้ายงาน</a></li>
+        <li><b>งานซ้ำซ้อน</b> — <b data-draw="num" data-source="org_tot" data-field="clusters">—</b> กลุ่มงานทำซ้ำหลายฝ่าย เช่น บริการทดสอบ สัญญา/MOU และข้อมูลโครงการ แก้ได้ด้วยคณะทำงานพร้อมเจ้าภาพเดียว หรือรวมหน่วยงานในโครงสร้างใหม่ <a class="su-goto" href="#duplicates" data-goto="duplicates">ดูแท็บงานซ้ำซ้อน</a></li>
+        <li><b>AI เป็นคันโยกที่ใหญ่ที่สุด</b> — ชั่วโมงเกิน <b data-draw="num" data-source="mk_tot" data-field="ai">—</b> ชม. ไม่มีคนรับได้ ต้องลดด้วย AI หรือปรับกระบวนการ หลักสูตร AI ครอบคลุม <b data-draw="num" data-source="sum_tot" data-field="ai_units">—</b> หน่วยงาน และใช้ RPS เป็น Pilot <a class="su-goto" href="#ai-roadmap" data-goto="ai-roadmap">ดูแท็บ AI Roadmap</a></li>
+        <li><b>เป้าหมายปี 2570</b> — ร่าง OKR <b data-draw="num" data-source="sum_tot" data-field="krs">—</b> KR ใน <b data-draw="num" data-source="sum_tot" data-field="objectives">—</b> Objective เพิ่ม KR เรื่องลดงานซ้ำซ้อน ทักษะ AI และความต่อเนื่องของงาน <a class="su-goto" href="#okr" data-goto="okr">ดูแท็บ OKR 2570</a></li>
+      </ol>
+    </div>
+    <div class="su-card" id="sum-options">
+      <h3>เทียบ 3 แนวทาง Mobilize</h3>
+      <div class="su-tablewrap">
+        <table class="su-table">
+          <thead><tr><th>แนวทาง</th><th>สิ่งที่เปลี่ยน</th><th>ผลที่ได้</th><th class="su-hide-sm">เริ่มได้</th><th>เหมาะเมื่อ</th></tr></thead>
+          <tbody>
+            <tr><td class="key"><a class="su-goto" href="#mobilize-keep" data-goto="mobilize-keep">ย้ายงาน · โครงสร้างเดิม</a></td><td>ไม่มีใครเปลี่ยนสังกัด</td><td>โอนงานได้ <b data-draw="num" data-source="mk_tot" data-field="moved">—</b> ชม. · ผู้สำรอง <b data-draw="num" data-source="mk_tot" data-field="buddies">—</b> คู่</td><td class="su-hide-sm">ทันที</td><td>ต้องการผลเร็ว ความเสี่ยงต่ำ</td></tr>
+            <tr><td class="key"><a class="su-goto" href="#mobilize-people" data-goto="mobilize-people">ย้ายคน · โครงสร้างเดิม</a></td><td><b data-draw="num" data-source="mp_tot" data-field="moves">—</b> คนย้ายหน่วยงาน (สมัครใจ)</td><td>ลดชั่วโมงเกิน <b data-draw="num" data-source="mp_tot" data-field="relief">—</b> ชม. · เปิดรับย้ายภายใน <b data-draw="num" data-source="mp_tot" data-field="open">—</b> อัตรา</td><td class="su-hide-sm">ทดลอง มี.ค. 70</td><td>บางหน่วยงานขาดคนถาวร</td></tr>
+            <tr><td class="key"><a class="su-goto" href="#mobilize" data-goto="mobilize">ปรับโครงสร้างใหม่</a></td><td><b data-draw="num" data-source="mob_tot" data-field="affected">—</b> คนเปลี่ยนหน่วยงาน · 7 → 6 ฝ่าย</td><td>งานซ้ำซ้อนมีเจ้าของเดียวถาวร</td><td class="su-hide-sm">ต.ค. 70 (ปีงบ 2571)</td><td>คณะทำงานแก้งานซ้ำซ้อนไม่ได้จริง</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="su-note"><b>ข้อเสนอ:</b> ใช้ทั้งสามแนวทางต่อกันเป็นขั้น ไม่ต้องเลือกแนวทางเดียว — เริ่มย้ายงานและผู้สำรองทันที เปิดให้ย้ายคนภายในช่วงกลางปี แล้วใช้ผลจริงตัดสินการปรับโครงสร้างใน ส.ค. 2570</p>
+    </div>
+    <div class="su-grid">
+      <div class="su-card" id="sum-roadmap">
+        <h3>ลำดับดำเนินการที่แนะนำ (ปีงบ 2570)</h3>
+        <ul class="su-list">
+          <li><b>ไตรมาส 1–2 (พ.ย. 69 – มี.ค. 70)</b> — ผู้บริหารและ PSE เรียน AI ก่อน · RPS เริ่ม Pilot AI งาน TOR/เบิกจ่าย · ออกคำสั่งโอนงานภายในและจับคู่ผู้สำรอง · หัวหน้างานกรอกระดับปัจจุบันใน Skill Matrix</li>
+          <li><b>ไตรมาส 2–3 (ม.ค. – มิ.ย. 70)</b> — ตั้งคณะทำงานงานซ้ำซ้อน 3 Quick win · ประกาศรับสมัครย้ายภายในและทดลองงาน 3 เดือน · ทุกหน่วยงานเรียน L2 และส่ง Capstone</li>
+          <li><b>ไตรมาส 4 (ก.ค. – ก.ย. 70)</b> — วัดผลด้วย JA รอบใหม่และ Gap จริงจาก Skill Matrix · ผู้บริหารตัดสินใจเรื่องโครงสร้างใน ส.ค. · เตรียมคำสั่งปีงบ 2571</li>
+        </ul>
+      </div>
+      <div class="su-card" id="sum-decisions">
+        <h3>สิ่งที่ผู้บริหารต้องตัดสินใจ</h3>
+        <ol class="su-list">
+          <li>อนุมัติ Pilot AI ของ RPS และเครื่องมือ AI ที่ใช้กับข้อมูลภายในได้</li>
+          <li>อนุมัติหลักการโอนงาน ยืมตัวข้ามฝ่าย และการย้ายงานภายในแบบสมัครใจ</li>
+          <li>แต่งตั้งคณะทำงานงานซ้ำซ้อนพร้อมหน่วยงานเจ้าภาพ</li>
+          <li>ตัดสินใจเรื่องปรับโครงสร้างและตำแหน่ง ผอ.ฝ่าย ภายใน ส.ค. 2570</li>
+          <li>ให้ข้อมูลที่ยังขาด <b data-draw="num" data-source="sum_tot" data-field="gaps">—</b> รายการ เช่น ผลประเมิน Competency และผลจริง OKR 2569 <a class="su-goto" href="#gaps" data-goto="gaps">ดูแท็บข้อมูลที่ขาด</a></li>
+        </ol>
+      </div>
+    </div>
+    <p class="su-note">ทุกตัวเลขในหน้านี้คำนวณจากชุดข้อมูลเดียวกับแท็บอื่น · ชั่วโมงงานมาจาก Job Analysis ซึ่งครอบคลุม <b data-draw="num" data-source="mk_tot" data-field="ja_people">—</b> จาก <b data-draw="num" data-source="mk_tot" data-field="staff">—</b> คน · โครงสร้าง OKR และแผน Mobilize ทั้งหมดเป็นข้อเสนอเพื่อพิจารณา</p>
+  </section>
+  <section class="su-page" id="overview" data-page role="tabpanel" hidden>
     <div class="su-tiles" id="headline">
       <div class="su-tile"><div class="su-tile-label">พนักงานในแผน</div><div class="su-tile-num" data-draw="num" data-source="totals" data-field="staff">—</div><div class="su-tile-note">พนักงาน สวทช. ณ 6 พ.ย. 2569</div></div>
       <div class="su-tile"><div class="su-tile-label">รายการ คน × ทักษะ</div><div class="su-tile-num" data-draw="num" data-source="totals" data-field="skill_rows">—</div><div class="su-tile-note">จาก Role Profile, JA และ OKR</div></div>
@@ -299,6 +366,84 @@ html, body { margin: 0; background: var(--color-bg); color: var(--color-fg); fon
     </div>
   </section>
 
+
+  <section class="su-page" id="ai-skills" data-page role="tabpanel" hidden>
+    <div class="su-sec">
+      <h2 id="ais-title">AI Skill ของแต่ละหน่วยงาน และ Skill ที่ใช้ร่วมกันได้</h2>
+      <p>อ่านงานทุกรายการใน Job Analysis ของ <b data-draw="num" data-source="ais_tot" data-field="units">—</b> หน่วยงาน แล้วจัดว่างานแต่ละชิ้นใช้ AI Skill ใดช่วยได้มากที่สุด จาก AI Skill <b data-draw="num" data-source="ais_tot" data-field="skills">—</b> ด้าน มี <b data-draw="num" data-source="ais_tot" data-field="su_wide">—</b> ด้านที่ใช้ร่วมกันได้ทั้งฝ่ายสนับสนุน และ <b data-draw="num" data-source="ais_tot" data-field="cross">—</b> ด้านใช้ร่วมกันข้ามฝ่าย ซึ่งควรสอนรวมและตั้งกลุ่มแลกเปลี่ยน (Community of Practice) ส่วนที่เหลือเป็น Skill เฉพาะทางที่ควรสอนแยกตามหน่วยงาน</p>
+    </div>
+    <div class="su-tiles" id="ais-tiles">
+      <div class="su-tile"><div class="su-tile-label">หน่วยงานที่วิเคราะห์</div><div class="su-tile-num" data-draw="num" data-source="ais_tot" data-field="units">—</div><div class="su-tile-note">หน่วยงานที่มีข้อมูล JA</div></div>
+      <div class="su-tile"><div class="su-tile-label">ชั่วโมงงานที่ AI ช่วยได้</div><div class="su-tile-num" data-draw="num" data-source="ais_tot" data-field="hours">—</div><div class="su-tile-note">ชม./ปี ของงานที่จัดเข้า Skill ได้</div></div>
+      <div class="su-tile"><div class="su-tile-label">AI Skill</div><div class="su-tile-num" data-draw="num" data-source="ais_tot" data-field="skills">—</div><div class="su-tile-note">ด้าน</div></div>
+      <div class="su-tile"><div class="su-tile-label">ใช้ร่วมกันทั้ง SU</div><div class="su-tile-num" data-draw="num" data-source="ais_tot" data-field="su_wide">—</div><div class="su-tile-note">ด้าน · ≥ 1 ใน 3 ของหน่วยงาน</div></div>
+      <div class="su-tile"><div class="su-tile-label">ใช้ร่วมกันข้ามฝ่าย</div><div class="su-tile-num" data-draw="num" data-source="ais_tot" data-field="cross">—</div><div class="su-tile-note">ด้าน · ≥ 3 ฝ่าย</div></div>
+      <div class="su-tile"><div class="su-tile-label">เฉพาะทาง</div><div class="su-tile-num" data-draw="num" data-source="ais_tot" data-field="special">—</div><div class="su-tile-note">ด้าน · สอนแยกตามหน่วยงาน</div></div>
+    </div>
+    <div class="su-card" id="ais-heat">
+      <h3>แผนที่ความร้อน: หน่วยงาน × AI Skill</h3>
+      <p class="su-note">สีเข้ม = สัดส่วนชั่วโมงงานของหน่วยงานที่ Skill นั้นช่วยได้มาก · ชี้ที่ช่องเพื่อดูชั่วโมงและตัวอย่างงานจริงจาก JA</p>
+      <div class="su-chart" data-draw="aisheat" data-source="ai_unit_skills ai_skill_catalog">—</div>
+    </div>
+    <div class="su-card" id="ais-shared">
+      <h3>AI Skill ที่ใช้ร่วมกันได้ และเจ้าภาพกลุ่มแลกเปลี่ยน</h3>
+      <p class="su-note">นับเฉพาะหน่วยงานที่ Skill นั้นช่วยงานได้ ≥ 3% ของชั่วโมงงาน · เจ้าภาพ = หน่วยงานที่ใช้ Skill นั้นมากที่สุด เหมาะเป็นผู้นำ Community of Practice</p>
+      <div class="su-tablewrap">
+        <table class="su-table" data-source="ai_skill_catalog" data-row-key="code">
+          <thead><tr>
+            <th data-field="code">รหัส</th>
+            <th data-field="skill">AI Skill</th>
+            <th data-field="use" class="su-hide-sm">ใช้ทำอะไร</th>
+            <th data-field="level" class="su-hide-sm">ระดับ</th>
+            <th data-field="units" class="n">หน่วยงาน</th>
+            <th data-field="hours" class="n su-hide-sm">ชม./ปี</th>
+            <th data-field="sharing">การใช้ร่วม</th>
+            <th data-field="lead" class="su-hide-sm">เจ้าภาพ</th>
+            <th data-field="unit_list" class="su-hide-sm">หน่วยงานที่ใช้</th>
+          </tr></thead>
+          <tbody data-draw="rows-ai_skill_catalog"></tbody>
+        </table>
+      </div>
+    </div>
+    <div class="su-card" id="ais-units">
+      <h3>AI Skill หลักของแต่ละหน่วยงาน (3 อันดับแรก)</h3>
+      <div class="su-controls">
+        <select class="su-aisdiv" data-draw="aisdiv-select" data-source="divisions" aria-label="ฝ่าย"></select>
+      </div>
+      <div class="su-tablewrap su-scroll">
+        <table class="su-table" data-source="ai_unit_skills" data-row-key="unit,code">
+          <thead><tr>
+            <th data-field="unit">หน่วยงาน</th>
+            <th data-field="rank" class="n">อันดับ</th>
+            <th data-field="skill">AI Skill</th>
+            <th data-field="share" class="n">% ชม.งาน</th>
+            <th data-field="hours" class="n su-hide-sm">ชม./ปี</th>
+            <th data-field="example" class="su-hide-sm">ตัวอย่างงานจริงใน JA</th>
+          </tr></thead>
+          <tbody data-draw="rows-ai_unit_skills"></tbody>
+        </table>
+      </div>
+    </div>
+    <div class="su-grid">
+      <div class="su-card" id="ais-plan">
+        <h3>ข้อเสนอการพัฒนา</h3>
+        <ul class="su-list">
+          <li><b>สอนรวมทั้ง SU</b> — Skill ที่ใช้ร่วมกันทั้ง SU (วางแผนติดตามงาน, วิเคราะห์ข้อมูล/Dashboard, ค้นคว้าสังเคราะห์, สรุปประชุมและรายงาน) เพิ่มเป็นโมดูลกลางต่อจาก L1 ไม่ต้องสอนซ้ำในทุก Track</li>
+          <li><b>กลุ่มแลกเปลี่ยนข้ามฝ่าย</b> — Skill ข้ามฝ่าย เช่น ตรวจเอกสารตามระเบียบ (เจ้าภาพ RPS) และร่างหนังสือ (เจ้าภาพ GAD) ใช้ Prompt และ Checklist ชุดเดียวกัน ลดงานพัฒนาซ้ำ</li>
+          <li><b>สอนเฉพาะทาง</b> — AI วิเคราะห์ข้อมูลเชิงเทคนิคของ TSMA และ ESS, แปลภาษาของ SAPD และ AI ตอบคำถามลูกค้าของ CS ให้อยู่ใน Track ของหน่วยงาน</li>
+          <li><b>เชื่อมกับ Skill Matrix</b> — เพิ่ม AI Skill หลักของหน่วยงานเป็นทักษะ Mission ในชีต 03 และวัดผลด้วยชั่วโมงงานที่ลดลงใน JA รอบถัดไป</li>
+        </ul>
+      </div>
+      <div class="su-card" id="ais-note">
+        <h3>วิธีคิดและข้อจำกัด</h3>
+        <ul class="su-list">
+          <li>จัดงานแต่ละรายการเข้า Skill เดียวจากคำในชื่องาน กระบวนการ และผลลัพธ์ (ให้น้ำหนักชื่องานมากที่สุด)</li>
+          <li>ชั่วโมงในหน้านี้คือ <b>ชั่วโมงของงานที่ AI ช่วยได้</b> ไม่ใช่ชั่วโมงที่ประหยัดได้ ควรวัดจริงจาก Pilot</li>
+          <li>งานบางประเภท เช่น รับส่งเอกสารหรือเดินทาง AI ช่วยได้เพียงส่วนเอกสาร ควรให้หัวหน้างานทบทวนก่อนใช้จัดหลักสูตร</li>
+        </ul>
+      </div>
+    </div>
+  </section>
   <section class="su-page" id="duplicates" data-page role="tabpanel" hidden>
     <div class="su-sec">
       <h2>งานซ้ำซ้อนข้ามหน่วยงาน</h2>
@@ -724,6 +869,71 @@ html, body { margin: 0; background: var(--color-bg); color: var(--color-fg); fon
     </div>
     <p class="su-note">การจับคู่ใช้ชั่วโมงงานจาก Job Analysis จึงเห็นเฉพาะคนที่พบใน JA — ประกาศรับสมัครภายในจะช่วยหาผู้ที่ข้อมูลไม่ครอบคลุม · ต้องตรวจกับระเบียบการโยกย้ายของ สวทช. ก่อนประกาศ</p>
   </section>
+
+  <section class="su-page" id="finder" data-page role="tabpanel" hidden>
+    <div class="su-sec">
+      <h2 id="fd-title">เครื่องมือหาคนรับงาน: ใครทำงานจัดซื้อจัดจ้างได้ หรือใครพอมีเวลาว่าง</h2>
+      <p>เลือกประเภทงานและเงื่อนไข แล้วเครื่องมือจะเรียงรายชื่อผู้ที่เหมาะที่สุดจาก <b>ประสบการณ์จริงใน Job Analysis</b> + <b>เวลาว่าง</b> (1,800 ชม./ปี ลบภาระงานปัจจุบัน) + <b>Role Profile ที่คาดหวังความรู้ระเบียบพัสดุ</b> โดยหักคะแนนคนที่เป็นเจ้าของงานคนเดียวหรือติดแผนอื่นอยู่แล้ว</p>
+      <div class="su-controls su-finder">
+        <label>ประเภทงาน <select class="su-ft" aria-label="ประเภทงาน">
+          <option value="proc">จัดซื้อจัดจ้าง</option>
+          <option value="disb">เบิกจ่าย</option>
+          <option value="contract">สัญญา / MOU</option>
+          <option value="doc">หนังสือ / สารบรรณ</option>
+        </select></label>
+        <label>มุมมอง <select class="su-fv" aria-label="มุมมอง">
+          <option value="all">เรียงตามความเหมาะสม</option>
+          <option value="both">มีประสบการณ์ และมีเวลาว่าง</option>
+          <option value="exp">มีประสบการณ์ (≥ 50 ชม./ปี)</option>
+          <option value="spare">มีเวลาว่าง (≥ 300 ชม./ปี)</option>
+          <option value="nodata">ไม่มีข้อมูล JA (ต้องถามหัวหน้างาน)</option>
+        </select></label>
+        <label>ฝ่าย <select class="su-fdiv" data-draw="fdiv-select" data-source="divisions" aria-label="ฝ่าย"></select></label>
+        <label><input type="checkbox" class="su-fkp" checked> ไม่รวมเจ้าของงานคนเดียว</label>
+        <label><input type="checkbox" class="su-fplan"> ไม่รวมคนที่ติดแผนอื่น</label>
+      </div>
+      <p class="su-note" data-draw="finder-summary" data-source="tool_people"></p>
+    </div>
+    <div class="su-grid">
+      <div class="su-card" id="fd-chart">
+        <h3>ประสบการณ์เทียบกับภาระงาน</h3>
+        <p class="su-note">แกนนอน = ภาระงานปัจจุบัน (ชม./ปี) · แกนตั้ง = ชั่วโมงที่เคยทำงานประเภทที่เลือก · มุมซ้ายบน = มีประสบการณ์และยังมีเวลา</p>
+        <div class="su-legend" data-draw="fd-legend" data-source="tool_people"></div>
+        <div class="su-chart" data-draw="fdscatter" data-source="tool_people">—</div>
+      </div>
+      <div class="su-card" id="fd-how">
+        <h3>คะแนนความเหมาะสมคิดอย่างไร</h3>
+        <ul class="su-list">
+          <li><b>ประสบการณ์ สูงสุด 40</b> — ชั่วโมงที่ทำงานประเภทนี้ใน JA (1,000 ชม. ขึ้นไป = เต็ม)</li>
+          <li><b>เวลาว่าง สูงสุด 30</b> — 1,800 ลบภาระงาน (ว่าง 600 ชม. ขึ้นไป = เต็ม) คนที่ภาระเกินได้ 0</li>
+          <li><b>Role Profile คาดหวัง +15</b> — ตำแหน่งต้องรู้ระเบียบพัสดุ/การเงินระดับ 3 ขึ้นไป</li>
+          <li><b>หัก 20</b> ถ้าเป็นเจ้าของงานคนเดียว ≥ 500 ชม./ปี · <b>หัก 10</b> ถ้าติดแผน Mobilize อื่นแล้ว</li>
+          <li>คนที่ไม่มีข้อมูล JA ไม่ได้คะแนนประสบการณ์และเวลาว่าง ให้ใช้มุมมอง "ไม่มีข้อมูล JA" แล้วถามหัวหน้างาน</li>
+        </ul>
+        <p class="su-note">ใช้หาผู้ที่ควรเชิญคุยก่อน ไม่ใช่ผลประเมินความสามารถ — ระดับจริงให้ดูชีต 04 ใน Skill Matrix</p>
+      </div>
+    </div>
+    <div class="su-card" id="fd-list">
+      <h3>รายชื่อที่เหมาะสม</h3>
+      <div class="su-tablewrap su-scroll">
+        <table class="su-table">
+          <thead><tr>
+            <th>อันดับ</th>
+            <th>ชื่อ</th>
+            <th>หน่วยงาน</th>
+            <th class="su-hide-sm">ตำแหน่ง</th>
+            <th class="n">ภาระ</th>
+            <th class="n">ว่าง</th>
+            <th class="n">ชม. ประสบการณ์</th>
+            <th class="n">คะแนน</th>
+            <th class="su-hide-sm">งานที่เคยทำ / เหตุผล</th>
+            <th class="su-hide-sm">แผนอื่นที่ติดอยู่</th>
+          </tr></thead>
+          <tbody data-draw="rows-finder" data-source="tool_people"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
   <section class="su-page" id="okr" data-page role="tabpanel" hidden>
     <div class="su-sec">
       <h2>OKR ปีงบประมาณ 2570 รายฝ่าย (ร่าง)</h2>
@@ -886,15 +1096,15 @@ document.querySelectorAll('[data-swatch-var]').forEach((s) => { s.style.backgrou
 
 const suPages = () => Array.from(document.querySelectorAll('[data-page]')).map((p) => p.id);
 window.suShow = (id, link) => {
-  if (!suPages().includes(id)) id = 'overview';
+  if (!suPages().includes(id)) id = 'summary';
   window.suTabNow = id;
   document.querySelectorAll('[data-page]').forEach((p) => { p.hidden = p.id !== id; });
   document.querySelectorAll('.su-tab').forEach((b) => { b.setAttribute('aria-selected', String(b.dataset.tab === id)); });
   if (link) dash.setLink(id);
 };
 document.querySelectorAll('.su-tab').forEach((b) => b.addEventListener('click', () => suShow(b.dataset.tab, true)));
-suShow(location.hash.slice(1) || 'overview', false);
-dash.onData(() => { suShow(window.suTabNow || 'overview', false); });
+suShow(location.hash.slice(1) || 'summary', false);
+dash.onData(() => { suShow(window.suTabNow || 'summary', false); });
 
 dash.draw('num', (el) => {
   const d = dash.data(el.dataset.source);
@@ -1210,6 +1420,182 @@ dash.draw('rows-mob3_moves', suRows('mob3_moves', ['id'], ['name', 'from_unit', 
   (v) => v.includes('ตำแหน่งเดิม') ? ' ok' : ' warn'));
 dash.draw('rows-mob3_pool', suRows('mob3_pool', ['id'], ['name', 'unit', 'position', 'load', 'can_go', 'status'], ['load'], ['position', 'can_go'], 'status',
   (v) => v === 'จับคู่แล้ว' ? ' ok' : v === 'เหมาะกับตำแหน่งที่เปิด' ? ' warn' : ''));
+
+dash.calc('sum_tot', {
+  title: 'สรุปจำนวนจากแผน AI, OKR และข้อมูลที่ขาด',
+  description: 'นับหน่วยงานในแผน AI, จำนวน KR และ Objective ของ OKR 2570 และรายการข้อมูลที่ยังขาด',
+  inputs: ['ai_roadmap', 'okr2570', 'data_gaps'],
+  fn: (ai_roadmap, okr2570, data_gaps) => [{
+    ai_units: ai_roadmap.length,
+    krs: okr2570.length,
+    objectives: new Set(okr2570.map((r) => r.objective_id)).size,
+    gaps: data_gaps.length
+  }]
+});
+dash.calc('hp_top', {
+  title: 'ฝ่ายที่มีทักษะ Priority สูงมากที่สุด',
+  description: 'ฝ่ายที่มีจำนวนรายการ Strategic Priority สูงมากที่สุด',
+  inputs: ['divisions'],
+  fn: (divisions) => {
+    const top = divisions.slice().sort((a, b) => Number(b.high_priority) - Number(a.high_priority))[0];
+    return top ? [{div: top.div, high_priority: Number(top.high_priority)}] : [];
+  }
+});
+document.querySelectorAll('.su-goto').forEach((a) => a.addEventListener('click', (ev) => { ev.preventDefault(); suShow(a.dataset.goto, true); window.scrollTo(0, 0); }));
+
+dash.calc('ais_tot', {
+  title: 'สรุป AI Skill จาก JA',
+  description: 'นับหน่วยงาน ชั่วโมงงานที่จัดเข้า Skill ได้ และจำนวน Skill ตามระดับการใช้ร่วม',
+  inputs: ['ai_unit_skills', 'ai_skill_catalog'],
+  fn: (ai_unit_skills, ai_skill_catalog) => [{
+    units: new Set(ai_unit_skills.map((r) => r.unit)).size,
+    hours: ai_unit_skills.reduce((s, r) => s + Number(r.hours), 0),
+    skills: ai_skill_catalog.length,
+    su_wide: ai_skill_catalog.filter((r) => r.sharing === 'ใช้ร่วมกันทั้ง SU').length,
+    cross: ai_skill_catalog.filter((r) => r.sharing === 'ใช้ร่วมกันข้ามฝ่าย').length,
+    special: ai_skill_catalog.filter((r) => r.sharing === 'เฉพาะทาง').length
+  }]
+});
+dash.draw('rows-ai_skill_catalog', suTable('ai_skill_catalog', ['code', 'skill', 'use', 'level', 'units', 'hours', 'sharing', 'lead', 'unit_list'], 'code', ['units', 'hours'], 'sharing'));
+dash.draw('aisdiv-select', (sel) => {
+  const g = dash.data('divisions');
+  sel.replaceChildren(new Option('ทุกฝ่าย', ''), ...(g.status === 'ok' ? g.data : []).map((r) => new Option(`${r.div} · ${r.div_th}`, r.div)));
+  sel.value = dash.params().aisdiv ?? '';
+  sel.onchange = () => dash.setParams({aisdiv: sel.value || null});
+});
+dash.draw('rows-ai_unit_skills', (tb) => {
+  const d = dash.data('ai_unit_skills');
+  if (d.status !== 'ok') { tb.replaceChildren(); return; }
+  const f = dash.params().aisdiv;
+  const rows = d.data.filter((r) => Number(r.rank) <= 3 && (!f || r.div === f));
+  tb.replaceChildren(...rows.map((r) => {
+    const tr = document.createElement('tr');
+    tr.dataset.key = [r.unit, r.code].map(encodeURIComponent).join(',');
+    ['unit', 'rank', 'skill', 'share', 'hours', 'example'].forEach((c) => {
+      const td = document.createElement('td');
+      if (c === 'unit') { td.textContent = Number(r.rank) === 1 ? r.unit : ''; td.className = 'key'; }
+      else if (c === 'share') { td.className = 'n'; td.textContent = `${Number(r.share).toFixed(1)}%`; }
+      else if (['rank', 'hours'].includes(c)) { td.className = 'n'; td.textContent = suFmt(Number(r[c])); }
+      else td.textContent = r[c];
+      if (['hours', 'example'].includes(c)) td.classList.add('su-hide-sm');
+      tr.appendChild(td);
+    });
+    return tr;
+  }));
+});
+dash.draw('aisheat', (el) => {
+  const d = dash.data('ai_unit_skills'), c = dash.data('ai_skill_catalog');
+  if (d.status !== 'ok' || c.status !== 'ok') { el.textContent = '—'; return; }
+  const skills = c.data.map((r) => r.code);
+  const sname = Object.fromEntries(c.data.map((r) => [r.code, r.skill]));
+  const units = []; d.data.forEach((r) => { if (!units.includes(r.unit)) units.push(r.unit); });
+  const cell = new Map(d.data.map((r) => [r.unit + '|' + r.code, r]));
+  const W = Math.max(320, el.clientWidth || 700), left = 86, top = 24, rowH = 22;
+  const cw = Math.max(18, (W - left - 4) / skills.length), H = top + units.length * rowH + 4;
+  const color = d3.scaleSequential([0, 60], d3.interpolateRgb('rgba(127,127,127,0.06)', dash.colors[0])).clamp(true);
+  const svg = d3.create('svg').attr('width', '100%').attr('viewBox', `0 0 ${W} ${H}`);
+  svg.append('g').selectAll('text').data(skills).join('text')
+    .attr('x', (s, i) => left + i * cw + cw / 2).attr('y', 14).attr('text-anchor', 'middle').attr('font-size', 10.5).attr('fill', 'var(--color-fg-muted)').text((s) => s);
+  svg.append('g').selectAll('text').data(units).join('text')
+    .attr('x', 0).attr('y', (u, i) => top + i * rowH + rowH / 2 + 4).attr('font-size', 11.5).attr('fill', 'var(--color-fg)').text((u) => u);
+  let tip;
+  const cells = [];
+  units.forEach((u, i) => skills.forEach((s, k) => cells.push({u, s, i, k, r: cell.get(u + '|' + s)})));
+  svg.append('g').selectAll('rect').data(cells).join('rect')
+    .attr('x', (o) => left + o.k * cw + 1).attr('y', (o) => top + o.i * rowH + 1).attr('width', cw - 2).attr('height', rowH - 2).attr('rx', 2)
+    .attr('fill', (o) => o.r ? color(Number(o.r.share)) : 'var(--cds-chart-grid)')
+    .on('pointermove', (ev, o) => tip && tip.show(ev, `${o.u} · ${o.s} ${sname[o.s]}`, o.r ? `${Number(o.r.share).toFixed(1)}% · ${suFmt(Number(o.r.hours))} ชม./ปี · เช่น ${o.r.example}` : 'ไม่พบงานใน JA'))
+    .on('pointerleave', () => tip && tip.hide());
+  svg.append('g').selectAll('text').data(cells.filter((o) => o.r && Number(o.r.share) >= 20)).join('text')
+    .attr('x', (o) => left + o.k * cw + cw / 2).attr('y', (o) => top + o.i * rowH + rowH / 2 + 4).attr('text-anchor', 'middle')
+    .attr('font-size', 10).attr('fill', (o) => Number(o.r.share) >= 40 ? '#fff' : 'var(--color-fg)').attr('pointer-events', 'none').text((o) => Math.round(Number(o.r.share)));
+  el.replaceChildren(svg.node()); tip = suTip(el);
+});
+
+const SU_FT = {proc: 'จัดซื้อจัดจ้าง', disb: 'เบิกจ่าย', contract: 'สัญญา / MOU', doc: 'หนังสือ / สารบรรณ'};
+const suFinder = () => {
+  const d = dash.data('tool_people');
+  if (d.status !== 'ok') return null;
+  const p = dash.params(), tt = p.ft || 'proc', view = p.fv || 'all';
+  const kp = p.fkp !== 'off', noplan = p.fplan === 'on';
+  const rows = d.data.map((r) => {
+    const has = r.load !== '';
+    const h = Number(r['h_' + tt] || 0), spare = has ? Number(r.spare) : 0;
+    let score = Math.min(40, h / 25) + (has ? Math.min(30, spare / 20) : 0) + (r.expect_reg ? 15 : 0) - (r.key_person ? 20 : 0) - (r.plans ? 10 : 0);
+    const why = [];
+    if (h > 0) why.push(r['top_' + tt]);
+    if (r.expect_reg) why.push('Role Profile คาดหวังระเบียบพัสดุ');
+    if (!has) why.push('ไม่มีข้อมูล JA');
+    return {...r, has, h, spare, score: Math.round(score), why: why.join(' · ')};
+  }).filter((r) => (!p.fdiv || r.div === p.fdiv) && (!kp || !r.key_person) && (!noplan || !r.plans) && (
+    view === 'all' ? (r.h > 0 || r.spare >= 300 || r.expect_reg) :
+    view === 'both' ? (r.h >= 50 && r.spare >= 300) :
+    view === 'exp' ? r.h >= 50 : view === 'spare' ? r.spare >= 300 : !r.has));
+  rows.sort((a, b) => b.score - a.score || b.h - a.h);
+  return {rows, tt, all: d.data};
+};
+const suSel = (cls, key, def) => document.querySelectorAll(cls).forEach((s) => s.addEventListener('change', () => dash.setParams({[key]: s.value === def ? null : s.value})));
+suSel('.su-ft', 'ft', 'proc'); suSel('.su-fv', 'fv', 'all');
+document.querySelectorAll('.su-fkp').forEach((c) => c.addEventListener('change', () => dash.setParams({fkp: c.checked ? null : 'off'})));
+document.querySelectorAll('.su-fplan').forEach((c) => c.addEventListener('change', () => dash.setParams({fplan: c.checked ? 'on' : null})));
+dash.onData(() => {
+  const p = dash.params();
+  document.querySelectorAll('.su-ft').forEach((s) => { const v = p.ft || 'proc'; if (s.value !== v) s.value = v; });
+  document.querySelectorAll('.su-fv').forEach((s) => { const v = p.fv || 'all'; if (s.value !== v) s.value = v; });
+  document.querySelectorAll('.su-fkp').forEach((c) => { const v = p.fkp !== 'off'; if (c.checked !== v) c.checked = v; });
+  document.querySelectorAll('.su-fplan').forEach((c) => { const v = p.fplan === 'on'; if (c.checked !== v) c.checked = v; });
+});
+dash.draw('fdiv-select', (sel) => {
+  const g = dash.data('divisions');
+  sel.replaceChildren(new Option('ทุกฝ่าย', ''), ...(g.status === 'ok' ? g.data : []).map((r) => new Option(r.div, r.div)));
+  sel.value = dash.params().fdiv ?? '';
+  sel.onchange = () => dash.setParams({fdiv: sel.value || null});
+});
+dash.draw('finder-summary', (el) => {
+  const f = suFinder();
+  if (!f) { el.textContent = '—'; return; }
+  const both = f.rows.filter((r) => r.h >= 50 && r.spare >= 300).length;
+  el.textContent = `งาน${SU_FT[f.tt]}: พบ ${suFmt(f.rows.length)} คนตามเงื่อนไข · มีทั้งประสบการณ์และเวลาว่าง ${suFmt(both)} คน · ไม่มีข้อมูล JA ${suFmt(f.rows.filter((r) => !r.has).length)} คน`;
+});
+const SU_FG = [['มีประสบการณ์ + มีเวลาว่าง', 'var(--color-ok)'], ['มีประสบการณ์ แต่ภาระเต็ม', 'var(--color-warn)'], ['มีเวลาว่าง แต่ยังไม่เคยทำ', dash.colors[0]], ['อื่น ๆ', 'var(--cds-chart-muted)']];
+const suFgroup = (r) => r.h >= 50 && r.spare >= 300 ? 0 : r.h >= 50 ? 1 : r.spare >= 300 ? 2 : 3;
+dash.draw('fd-legend', (el) => {
+  el.replaceChildren(...SU_FG.map(([k, c]) => { const s = document.createElement('span'); const i = document.createElement('i'); i.style.background = c; s.append(i, k); return s; }));
+});
+dash.draw('fdscatter', (el) => {
+  const f = suFinder();
+  if (!f) { el.textContent = '—'; return; }
+  const pts = f.rows.filter((r) => r.has);
+  const W = Math.max(280, el.clientWidth || 500), H = 300, m = {l: 48, r: 12, t: 10, b: 34};
+  const x = d3.scaleLinear([0, Math.max(3600, d3.max(pts, (r) => Number(r.load)) || 0)], [m.l, W - m.r]).nice();
+  const y = d3.scaleLinear([0, Math.max(100, d3.max(pts, (r) => r.h) || 0)], [H - m.b, m.t]).nice();
+  const svg = d3.create('svg').attr('width', '100%').attr('viewBox', `0 0 ${W} ${H}`);
+  svg.append('g').selectAll('line').data(x.ticks(6)).join('line').attr('x1', (v) => x(v)).attr('x2', (v) => x(v)).attr('y1', m.t).attr('y2', H - m.b).attr('stroke', 'var(--cds-chart-grid)');
+  svg.append('g').selectAll('text').data(x.ticks(6)).join('text').attr('x', (v) => x(v)).attr('y', H - 18).attr('text-anchor', 'middle').attr('font-size', 10.5).attr('fill', 'var(--color-fg-muted)').text((v) => suFmt(v));
+  svg.append('g').selectAll('text').data(y.ticks(5)).join('text').attr('x', m.l - 6).attr('y', (v) => y(v) + 4).attr('text-anchor', 'end').attr('font-size', 10.5).attr('fill', 'var(--color-fg-muted)').text((v) => suFmt(v));
+  svg.append('text').attr('x', (m.l + W - m.r) / 2).attr('y', H - 2).attr('text-anchor', 'middle').attr('font-size', 11).attr('fill', 'var(--color-fg-muted)').text('ภาระงานปัจจุบัน ชม./ปี');
+  svg.append('line').attr('x1', x(1800)).attr('x2', x(1800)).attr('y1', m.t).attr('y2', H - m.b).attr('stroke', 'var(--color-warn)').attr('stroke-dasharray', '4 3');
+  svg.append('text').attr('x', x(1800) + 4).attr('y', m.t + 10).attr('font-size', 10.5).attr('fill', 'var(--color-warn)').text('1,800');
+  let tip;
+  svg.append('g').selectAll('circle').data(pts).join('circle')
+    .attr('cx', (r) => x(Number(r.load))).attr('cy', (r) => y(r.h)).attr('r', 5).attr('fill', (r) => SU_FG[suFgroup(r)][1]).attr('fill-opacity', 0.85).attr('stroke', 'var(--color-panel)')
+    .on('pointermove', (ev, r) => tip && tip.show(ev, `${r.name} · ${r.div}/${r.sec}`, `ภาระ ${suFmt(Number(r.load))} · ${SU_FT[f.tt]} ${suFmt(r.h)} ชม. · คะแนน ${r.score}`)).on('pointerleave', () => tip && tip.hide());
+  el.replaceChildren(svg.node()); tip = suTip(el);
+});
+dash.draw('rows-finder', (tb) => {
+  const f = suFinder();
+  if (!f) { tb.replaceChildren(); return; }
+  tb.replaceChildren(...f.rows.map((r, i) => {
+    const tr = document.createElement('tr');
+    tr.dataset.key = r.id;
+    const cells = [[String(i + 1), 'n'], [r.name, 'key'], [`${r.div}/${r.sec}`, ''], [r.position, 'su-hide-sm'],
+      [r.has ? suFmt(Number(r.load)) : '—', 'n'], [r.has ? suFmt(r.spare) : '—', 'n'], [suFmt(r.h), 'n'], [String(r.score), 'n'],
+      [r.why, 'su-hide-sm'], [r.plans || '—', 'su-hide-sm']];
+    cells.forEach(([v, cls]) => { const td = document.createElement('td'); if (cls) td.className = cls; td.textContent = v; tr.appendChild(td); });
+    if (r.key_person) { const s = document.createElement('span'); s.className = 'su-pill hot'; s.textContent = 'งานคนเดียว'; tr.children[1].append(' ', s); }
+    return tr;
+  }));
+});
 dash.draw('person-head', (el) => {
   const d = dash.data('people'), id = dash.params().person;
   const r = d.status === 'ok' && id ? d.data.find((x) => x.id === id) : null;
