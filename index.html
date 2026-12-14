@@ -129,6 +129,12 @@ html, body { margin: 0; background: var(--color-bg); color: var(--color-fg); fon
 .su-goto { color: var(--color-fg); text-decoration: underline; text-underline-offset: 2px; text-decoration-color: var(--color-fg-muted); white-space: nowrap; font-size: var(--cds-font-size-caption); }
 .su-finder label { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); }
 .su-finder select { font: inherit; font-size: var(--cds-font-size-body); color: var(--color-fg); background: var(--color-panel); border: 1px solid var(--color-border-line); border-radius: 6px; padding: 4px 8px; }
+.su-org { display: grid; gap: 0; justify-items: center; }
+.su-org-box { border: 1px solid var(--color-border-line); border-radius: var(--cds-radius); padding: var(--cds-pad-sm) var(--cds-pad-md); display: grid; gap: 2px; text-align: center; background: var(--color-panel); max-width: 44rem; width: 100%; box-sizing: border-box; }
+.su-org-box span { font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); }
+.su-org-hub { border-color: var(--color-ok); border-width: 2px; }
+.su-org-line { width: 2px; height: 16px; background: var(--color-border-line); }
+.su-org-spokes { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr)); gap: var(--cds-gap-md); width: 100%; max-width: 44rem; }
 .su-list { margin: 0; padding-left: 1.2em; display: grid; gap: var(--cds-gap-sm); line-height: 1.55; }
 .su-legend { display: flex; flex-wrap: wrap; gap: var(--cds-gap-xs) var(--cds-gap-md); font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); }
 .su-legend span { display: inline-flex; align-items: center; gap: 6px; }
@@ -176,6 +182,7 @@ html, body { margin: 0; background: var(--color-bg); color: var(--color-fg); fon
     <button class="su-tab" role="tab" data-tab="skills" aria-selected="false">ทักษะ</button>
     <button class="su-tab" role="tab" data-tab="ai-roadmap" aria-selected="false">AI Roadmap</button>
     <button class="su-tab" role="tab" data-tab="ai-skills" aria-selected="false">AI Skill (จาก JA)</button>
+    <button class="su-tab" role="tab" data-tab="ai-team" aria-selected="false">ทีมขับเคลื่อน AI</button>
     <button class="su-tab" role="tab" data-tab="duplicates" aria-selected="false">งานซ้ำซ้อน</button>
     <button class="su-tab" role="tab" data-tab="structure" aria-selected="false">โครงสร้างองค์กร</button>
     <button class="su-tab" role="tab" data-tab="mobilize" aria-selected="false">Mobilize (โครงสร้างใหม่)</button>
@@ -440,6 +447,103 @@ html, body { margin: 0; background: var(--color-bg); color: var(--color-fg); fon
           <li>จัดงานแต่ละรายการเข้า Skill เดียวจากคำในชื่องาน กระบวนการ และผลลัพธ์ (ให้น้ำหนักชื่องานมากที่สุด)</li>
           <li>ชั่วโมงในหน้านี้คือ <b>ชั่วโมงของงานที่ AI ช่วยได้</b> ไม่ใช่ชั่วโมงที่ประหยัดได้ ควรวัดจริงจาก Pilot</li>
           <li>งานบางประเภท เช่น รับส่งเอกสารหรือเดินทาง AI ช่วยได้เพียงส่วนเอกสาร ควรให้หัวหน้างานทบทวนก่อนใช้จัดหลักสูตร</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="su-page" id="ai-team" data-page role="tabpanel" hidden>
+    <div class="su-sec">
+      <h2 id="ait-title">ทีมขับเคลื่อนและพัฒนาการใช้ปัญญาประดิษฐ์ (AI &amp; Data Enablement Team)</h2>
+      <p>ข้อเสนอคือรูปแบบ <b>Hub-and-Spoke</b>: ทีมแกนกลาง 4–5 คนขึ้นตรงรองผู้อำนวยการศูนย์ที่กำกับฝ่ายสนับสนุน และมี <b>AI Champion</b> ประจำทุกหน่วยงานที่ใช้เวลา 20% ของงาน จาก <b data-draw="num" data-source="champ_tot" data-field="units">—</b> หน่วยงานที่มีข้อมูล JA มีผู้ที่พร้อมเป็น Champion ทันที <b data-draw="num" data-source="champ_tot" data-field="ready">—</b> หน่วยงาน ติดแผนอื่นต้องเลือกบทบาท <b data-draw="num" data-source="champ_tot" data-field="busy">—</b> หน่วยงาน และต้องลดงานเดิมก่อน <b data-draw="num" data-source="champ_tot" data-field="reduce">—</b> หน่วยงาน</p>
+    </div>
+    <div class="su-tiles" id="ait-tiles">
+      <div class="su-tile"><div class="su-tile-label">หน่วยงานที่ต้องมี Champion</div><div class="su-tile-num" data-draw="num" data-source="champ_tot" data-field="units">—</div><div class="su-tile-note">หน่วยงาน (ตาม JA)</div></div>
+      <div class="su-tile"><div class="su-tile-label">พร้อมทันที</div><div class="su-tile-num" data-draw="num" data-source="champ_tot" data-field="ready">—</div><div class="su-tile-note">มีเวลาว่าง ≥ 20% ไม่ติดแผนอื่น</div></div>
+      <div class="su-tile"><div class="su-tile-label">ติดแผนอื่น</div><div class="su-tile-num" data-draw="num" data-source="champ_tot" data-field="busy">—</div><div class="su-tile-note">ต้องเลือกบทบาท</div></div>
+      <div class="su-tile"><div class="su-tile-label">ต้องลดงานเดิมก่อน</div><div class="su-tile-num" data-draw="num" data-source="champ_tot" data-field="reduce">—</div><div class="su-tile-note">กันเวลา 20% ให้ได้จริง</div></div>
+      <div class="su-tile"><div class="su-tile-label">ต้องถามหัวหน้างาน</div><div class="su-tile-num" data-draw="num" data-source="champ_tot" data-field="nodata">—</div><div class="su-tile-note">ไม่มีข้อมูล JA</div></div>
+      <div class="su-tile"><div class="su-tile-label">ยังไม่มีผู้เหมาะ</div><div class="su-tile-num" data-draw="num" data-source="champ_tot" data-field="none">—</div><div class="su-tile-note">ทุกคนเป็นเจ้าของงานคนเดียว</div></div>
+    </div>
+    <div class="su-card" id="ait-structure">
+      <h3>โครงสร้างทีม</h3>
+      <div class="su-org">
+        <div class="su-org-box su-org-top"><b>คณะกรรมการกำกับ AI ศว. (AI Steering)</b><span>ประธาน: รอง ผอ.ศว. กำกับ SU · ผอ.ฝ่ายทั้ง 7 · ตัวแทน IT/ความมั่นคงสารสนเทศ สวทช.</span></div>
+        <div class="su-org-line"></div>
+        <div class="su-org-box su-org-hub"><b>Hub: ทีมขับเคลื่อนและพัฒนาการใช้ AI (4–5 คน)</b><span>ขึ้นตรงรอง ผอ.ศว. · สังกัดทางบริหารใน PSE (ปีงบ 2571 อยู่ใน G1 ฝ่ายยุทธศาสตร์และบริหาร Portfolio)</span></div>
+        <div class="su-org-line"></div>
+        <div class="su-org-spokes">
+          <div class="su-org-box"><b>Spokes: AI Champion 1 คนต่อหน่วยงาน</b><span>ใช้เวลา 20% · เขียนไว้ใน JD และ OKR รายบุคคล · เป็นผู้ใช้และผู้สอนในหน่วยงาน</span></div>
+          <div class="su-org-box"><b>กลุ่มแลกเปลี่ยน (Community of Practice)</b><span>ตาม AI Skill ที่ใช้ร่วมกัน เจ้าภาพคือหน่วยงานที่ใช้ Skill นั้นมากที่สุด (ดูแท็บ AI Skill)</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="su-grid">
+      <div class="su-card" id="ait-options">
+        <h3>ทำไมเลือกรูปแบบนี้</h3>
+        <div class="su-tablewrap">
+          <table class="su-table">
+            <thead><tr><th>ทางเลือก</th><th>จุดแข็ง</th><th>ปัญหา</th></tr></thead>
+            <tbody>
+              <tr><td class="key">ขึ้นกับงาน IT</td><td>เก่งเทคนิค ดูแลความปลอดภัย</td><td>กลายเป็นงานติดตั้งเครื่องมือ คนใช้จริงน้อย</td></tr>
+              <tr><td class="key">ขึ้นกับ SHOD</td><td>จัดอบรมเก่ง</td><td>จบที่การอบรม ไม่เปลี่ยนกระบวนการ</td></tr>
+              <tr><td class="key">แต่ละฝ่ายทำเอง</td><td>ใกล้งานจริง</td><td>ทำซ้ำกัน กติกาความปลอดภัยไม่เหมือนกัน</td></tr>
+              <tr><td class="key">Hub ขึ้นตรงรอง ผอ. + Champion ✅</td><td>สั่งข้ามฝ่ายได้ ผูกกับ OKR ใช้ Prompt/Checklist ชุดเดียว</td><td>ต้องกันเวลา Champion ให้จริง</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <div class="su-card" id="ait-roles">
+        <h3>บทบาทในทีม Hub</h3>
+        <div class="su-tablewrap">
+          <table class="su-table">
+            <thead><tr><th>บทบาท</th><th>หน้าที่</th><th>ควรมาจาก</th></tr></thead>
+            <tbody>
+              <tr><td class="key">หัวหน้าทีม</td><td>ผูก Use case กับ OKR รายงานชั่วโมงงานที่ลดได้</td><td>PSE (PSS/OES)</td></tr>
+              <tr><td class="key">นักพัฒนา Data &amp; Automation</td><td>Dashboard, Power Automate, เครื่องมือ AI ภายใน</td><td>RGM (มีผู้สำรองก่อน)</td></tr>
+              <tr><td class="key">ผู้ออกแบบการเรียนรู้</td><td>หลักสูตร L1–L3 และโค้ช Champion</td><td>SHOD</td></tr>
+              <tr><td class="key">นักวิเคราะห์กระบวนการ</td><td>หางานที่ควรใช้ AI จาก JA วัดผลก่อน-หลัง</td><td>PSS/OES</td></tr>
+              <tr><td class="key">ผู้ประสานความปลอดภัย/PDPA</td><td>กติกาเครื่องมือที่อนุมัติ</td><td>IT สวทช. (ประสานงาน)</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+    <div class="su-card" id="ait-champions">
+      <h3>ผู้ที่เหมาะเป็น AI Champion รายหน่วยงาน</h3>
+      <p class="su-note">เลือกจากคนที่ไม่ใช่เจ้าของงานคนเดียว เรียงตามเวลาว่างและไม่ติดแผนอื่น · AI Skill หลักมาจากแท็บ AI Skill · เป็นข้อเสนอให้เชิญคุย ไม่ใช่คำสั่ง</p>
+      <div class="su-tablewrap su-scroll">
+        <table class="su-table" data-source="ai_champions" data-row-key="unit">
+          <thead><tr>
+            <th data-field="unit">หน่วยงาน</th>
+            <th data-field="main_skill" class="su-hide-sm">AI Skill หลัก</th>
+            <th data-field="champion">ผู้ที่เหมาะเป็น Champion</th>
+            <th data-field="load" class="n">ภาระ</th>
+            <th data-field="spare" class="n su-hide-sm">ว่าง</th>
+            <th data-field="status">สถานะ</th>
+            <th data-field="alt" class="su-hide-sm">ตัวเลือกสำรอง</th>
+            <th data-field="plans" class="su-hide-sm">แผนอื่นที่ติดอยู่</th>
+          </tr></thead>
+          <tbody data-draw="rows-ai_champions"></tbody>
+        </table>
+      </div>
+    </div>
+    <div class="su-grid">
+      <div class="su-card" id="ait-phases">
+        <h3>จัดตั้งเป็นขั้น</h3>
+        <ul class="su-list">
+          <li><b>ปีงบ 2570</b> — ตั้งเป็นคณะทำงานตามคำสั่ง ผอ.ศว. ทุกคนยังสังกัดเดิม (Hub กันเวลา 30–50%) ผลงานแรกคือ Pilot AI ของ RPS</li>
+          <li><b>ส.ค. 2570</b> — วัดผล: ชั่วโมงงานที่ลดได้ · Capstone · ทักษะ AI ระดับ 2 ขึ้นไป ≥ 90%</li>
+          <li><b>ปีงบ 2571</b> — ถ้าได้ผล ตั้งเป็น "งานขับเคลื่อนการใช้ AI และข้อมูล" ใน G1 โดยยังรายงานตรงรอง ผอ.ศว.</li>
+        </ul>
+      </div>
+      <div class="su-card" id="ait-conditions">
+        <h3>เงื่อนไขความสำเร็จ</h3>
+        <ul class="su-list">
+          <li>เวลา 20% ของ Champion ต้องเขียนไว้ใน JD และ OKR รายบุคคลจริง ไม่ใช่งานฝาก</li>
+          <li>ไม่ดึงเจ้าของงานคนเดียวเข้าทีมจนกว่าจะมีผู้สำรอง</li>
+          <li>ใช้เครื่องมือ AI ที่ สวทช. อนุมัติเท่านั้น และไม่นำข้อมูลส่วนบุคคลเข้าเครื่องมือสาธารณะ</li>
+          <li>วัดผลเป็นชั่วโมงงานและคุณภาพงาน ไม่ใช่จำนวนคนที่อบรม</li>
         </ul>
       </div>
     </div>
@@ -1593,6 +1697,34 @@ dash.draw('rows-finder', (tb) => {
       [r.why, 'su-hide-sm'], [r.plans || '—', 'su-hide-sm']];
     cells.forEach(([v, cls]) => { const td = document.createElement('td'); if (cls) td.className = cls; td.textContent = v; tr.appendChild(td); });
     if (r.key_person) { const s = document.createElement('span'); s.className = 'su-pill hot'; s.textContent = 'งานคนเดียว'; tr.children[1].append(' ', s); }
+    return tr;
+  }));
+});
+
+dash.calc('champ_tot', {
+  title: 'สรุปผู้ที่เหมาะเป็น AI Champion',
+  description: 'นับหน่วยงานตามสถานะความพร้อมของผู้ที่เหมาะเป็น AI Champion',
+  inputs: ['ai_champions'],
+  fn: (ai_champions) => {
+    const n = (s) => ai_champions.filter((r) => r.status.startsWith(s)).length;
+    return [{units: ai_champions.length, ready: n('พร้อม'), busy: n('มีเวลาว่าง แต่ติดแผน'), reduce: n('ต้องลดงาน'), nodata: n('ไม่มีข้อมูล JA'), none: n('ไม่มีผู้')}];
+  }
+});
+dash.draw('rows-ai_champions', (tb) => {
+  const d = dash.data('ai_champions');
+  if (d.status !== 'ok') { tb.replaceChildren(); return; }
+  const cls = (s) => s.startsWith('พร้อม') ? ' ok' : s.startsWith('ไม่มีผู้') ? ' hot' : ' warn';
+  tb.replaceChildren(...d.data.map((r) => {
+    const tr = document.createElement('tr');
+    ['unit', 'main_skill', 'champion', 'load', 'spare', 'status', 'alt', 'plans'].forEach((c) => {
+      const td = document.createElement('td');
+      if (c === 'status') { const s = document.createElement('span'); s.className = 'su-pill' + cls(r.status); s.textContent = r.status; td.appendChild(s); }
+      else if (c === 'load' || c === 'spare') { td.className = 'n'; td.textContent = r[c] === '' ? '—' : suFmt(Number(r[c])); }
+      else td.textContent = r[c] || '—';
+      if (c === 'unit') td.classList.add('key');
+      if (['main_skill', 'spare', 'alt', 'plans'].includes(c)) td.classList.add('su-hide-sm');
+      tr.appendChild(td);
+    });
     return tr;
   }));
 });
