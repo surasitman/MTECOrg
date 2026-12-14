@@ -135,6 +135,12 @@ html, body { margin: 0; background: var(--color-bg); color: var(--color-fg); fon
 .su-org-hub { border-color: var(--color-ok); border-width: 2px; }
 .su-org-line { width: 2px; height: 16px; background: var(--color-border-line); }
 .su-org-spokes { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr)); gap: var(--cds-gap-md); width: 100%; max-width: 44rem; }
+.su-pick tbody tr { cursor: pointer; }
+.su-pick tbody tr:hover td { background: var(--cds-chart-grid); }
+.su-pick tbody tr.sel td { background: var(--cds-chart-grid); font-weight: 600; }
+.su-plan td { min-width: 9rem; }
+.su-plan td.key { min-width: 0; }
+.su-plan .su-acts { margin: 0; padding-left: 1.1em; display: grid; gap: 2px; }
 .su-list { margin: 0; padding-left: 1.2em; display: grid; gap: var(--cds-gap-sm); line-height: 1.55; }
 .su-legend { display: flex; flex-wrap: wrap; gap: var(--cds-gap-xs) var(--cds-gap-md); font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); }
 .su-legend span { display: inline-flex; align-items: center; gap: 6px; }
@@ -1068,6 +1074,49 @@ html, body { margin: 0; background: var(--color-bg); color: var(--color-fg); fon
           </table>
         </div>
       </div>
+      <div class="su-card" id="okr-units">
+        <h3>OKR รายหน่วยงาน (โครงสร้างปัจจุบัน)</h3>
+        <p class="su-note">กดที่แถวหน่วยงานเพื่อดูแผนรายไตรมาสและ Action · กรองตามฝ่ายด้วยตัวเลือกฝ่ายด้านบน · ภาระเกิน = คนที่ทำงานเกิน 2,000 ชม./ปี · งานคนเดียว = คนที่ทำงานคนเดียว ≥ 500 ชม./ปี</p>
+        <div class="su-tablewrap su-scroll">
+          <table class="su-table su-pick" data-source="okr_units" data-row-key="unit_key">
+            <thead><tr>
+              <th data-field="unit_key">หน่วยงาน</th>
+              <th data-field="unit_name" class="su-hide-sm">ชื่อหน่วยงาน</th>
+              <th data-field="staff" class="n">คน</th>
+              <th data-field="manager" class="su-hide-sm">หัวหน้า</th>
+              <th data-field="krs" class="n">KR</th>
+              <th data-field="over" class="n">ภาระเกิน</th>
+              <th data-field="key_person" class="n">งานคนเดียว</th>
+              <th data-field="ai_skill" class="su-hide-sm">AI Skill หลัก</th>
+              <th data-field="champion" class="su-hide-sm">AI Champion ที่เสนอ</th>
+            </tr></thead>
+            <tbody data-draw="rows-okr_units"></tbody>
+          </table>
+        </div>
+      </div>
+      <div class="su-card" id="okr-unit-plan">
+        <h3>แผน (Plan) และ Action ของหน่วยงาน</h3>
+        <div class="su-controls">
+          <select class="su-okrunit" data-draw="okrunit-select" data-source="okr_units" aria-label="หน่วยงาน"></select>
+        </div>
+        <p class="su-person-head" data-draw="okrunit-head" data-source="okr_units"></p>
+        <div class="su-tablewrap su-scroll">
+          <table class="su-table su-plan" data-source="okr_unit_plans" data-row-key="unit_key,kr_id">
+            <thead><tr>
+              <th data-field="kr_id">KR</th>
+              <th data-field="kr">Key Result · เป้า 2570</th>
+              <th data-field="q1">Q1 (ต.ค.–ธ.ค. 69)</th>
+              <th data-field="q2">Q2 (ม.ค.–มี.ค. 70)</th>
+              <th data-field="q3" class="su-hide-sm">Q3 (เม.ย.–มิ.ย. 70)</th>
+              <th data-field="q4" class="su-hide-sm">Q4 (ก.ค.–ก.ย. 70)</th>
+              <th data-field="actions">Action</th>
+              <th data-field="measure" class="su-hide-sm">วัดผลจาก</th>
+            </tr></thead>
+            <tbody data-draw="rows-okr_unit_plans"></tbody>
+          </table>
+        </div>
+        <p class="su-note">แผนรายไตรมาสเป็นข้อเสนอเพื่อให้หัวหน้างานปรับ · เป้าสะสมรายไตรมาสแบ่งจากเป้าทั้งปี · Action ที่มีคำว่า AI เชื่อมกับแท็บ AI Skill และ AI Roadmap ส่วนเรื่องผู้สำรองเชื่อมกับแท็บ Mobilize</p>
+      </div>
     </div>
   </section>
 
@@ -1728,6 +1777,69 @@ dash.draw('rows-ai_champions', (tb) => {
     return tr;
   }));
 });
+
+const suOkrUnit = () => {
+  const u = dash.data('okr_units');
+  if (u.status !== 'ok') return null;
+  const p = dash.params(), list = u.data.filter((r) => !p.okrdiv || r.div === p.okrdiv);
+  return list.find((r) => r.unit_key === p.okrunit) || list[0] || null;
+};
+document.querySelectorAll('#okr-units .su-pick').forEach((t) => t.addEventListener('click', (ev) => {
+  const tr = ev.target.closest('tr[data-key]');
+  if (tr) { dash.setParams({okrunit: decodeURIComponent(tr.dataset.key)}); document.getElementById('okr-unit-plan')?.scrollIntoView({behavior: 'smooth', block: 'start'}); }
+}));
+dash.draw('rows-okr_units', (tb) => {
+  const d = dash.data('okr_units');
+  if (d.status !== 'ok') { tb.replaceChildren(); return; }
+  const p = dash.params(), cur = suOkrUnit();
+  tb.replaceChildren(...d.data.filter((r) => !p.okrdiv || r.div === p.okrdiv).map((r) => {
+    const tr = document.createElement('tr');
+    tr.dataset.key = encodeURIComponent(r.unit_key);
+    if (cur && cur.unit_key === r.unit_key) tr.className = 'sel';
+    ['unit_key', 'unit_name', 'staff', 'manager', 'krs', 'over', 'key_person', 'ai_skill', 'champion'].forEach((c) => {
+      const td = document.createElement('td');
+      if (['staff', 'krs', 'over', 'key_person'].includes(c)) { td.className = 'n'; td.textContent = suFmt(Number(r[c])); if ((c === 'over' || c === 'key_person') && Number(r[c]) > 0) td.style.color = 'var(--color-warn)'; }
+      else td.textContent = r[c];
+      if (c === 'unit_key') td.classList.add('key');
+      if (['unit_name', 'manager', 'ai_skill', 'champion'].includes(c)) td.classList.add('su-hide-sm');
+      tr.appendChild(td);
+    });
+    return tr;
+  }));
+});
+dash.draw('okrunit-select', (sel) => {
+  const u = dash.data('okr_units');
+  const p = dash.params();
+  const list = u.status === 'ok' ? u.data.filter((r) => !p.okrdiv || r.div === p.okrdiv) : [];
+  sel.replaceChildren(...list.map((r) => new Option(`${r.unit_key} · ${r.unit_name}`, r.unit_key)));
+  const cur = suOkrUnit(); sel.value = cur ? cur.unit_key : '';
+  sel.onchange = () => dash.setParams({okrunit: sel.value || null});
+});
+dash.draw('okrunit-head', (el) => {
+  const r = suOkrUnit();
+  if (!r) { el.textContent = '—'; return; }
+  const b = (x) => { const e = document.createElement('b'); e.textContent = x; return e; };
+  el.replaceChildren(b(`${r.unit_key} · ${r.unit_name}`), ` · ${r.staff} คน · หัวหน้า ${r.manager}`, document.createElement('br'),
+    `รับผิดชอบ ${r.krs} KR · ภาระเกิน ${r.over} คน · งานคนเดียว ${r.key_person} คน · AI Skill หลัก: ${r.ai_skill} · AI Champion ที่เสนอ: ${r.champion}`);
+});
+dash.draw('rows-okr_unit_plans', (tb) => {
+  const d = dash.data('okr_unit_plans'), cur = suOkrUnit();
+  if (d.status !== 'ok' || !cur) { tb.replaceChildren(); return; }
+  tb.replaceChildren(...d.data.filter((r) => r.unit_key === cur.unit_key).map((r) => {
+    const tr = document.createElement('tr');
+    tr.dataset.key = [r.unit_key, r.kr_id].map(encodeURIComponent).join(',');
+    const td = (cls) => { const e = document.createElement('td'); if (cls) e.className = cls; tr.appendChild(e); return e; };
+    td('key').textContent = r.kr_id;
+    const k = td(); const kb = document.createElement('div'); kb.textContent = r.kr; const kt = document.createElement('div');
+    kt.style.color = 'var(--color-fg-muted)'; kt.style.fontSize = 'var(--cds-font-size-caption)'; kt.textContent = `เป้า: ${r.target} · ${r.role === 'หลัก' ? 'รับผิดชอบหลัก' : 'ร่วมรับผิดชอบ'}`;
+    k.append(kb, kt);
+    td().textContent = r.q1; td().textContent = r.q2; td('su-hide-sm').textContent = r.q3; td('su-hide-sm').textContent = r.q4;
+    const a = td(); const ul = document.createElement('ul'); ul.className = 'su-acts';
+    ul.append(...r.actions.split(' • ').map((x) => { const li = document.createElement('li'); li.textContent = x; return li; })); a.appendChild(ul);
+    td('su-hide-sm').textContent = r.measure;
+    return tr;
+  }));
+});
 dash.draw('person-head', (el) => {
   const d = dash.data('people'), id = dash.params().person;
   const r = d.status === 'ok' && id ? d.data.find((x) => x.id === id) : null;
@@ -1796,7 +1908,7 @@ dash.draw('okrdiv-select', (sel) => {
   const g = dash.data('divisions');
   sel.replaceChildren(new Option('ทุกฝ่าย', ''), ...(g.status === 'ok' ? g.data : []).map((r) => new Option(`${r.div} · ${r.div_th}`, r.div)));
   sel.value = dash.params().okrdiv ?? '';
-  sel.onchange = () => dash.setParams({okrdiv: sel.value || null});
+  sel.onchange = () => dash.setParams({okrdiv: sel.value || null, okrunit: null});
 });
 dash.draw('rows-okr2570', (tb) => {
   const d = dash.data('okr2570');
